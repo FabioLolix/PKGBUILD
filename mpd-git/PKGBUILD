@@ -15,45 +15,101 @@
 # Contributor: Ben <ben@benmazer.net>
 
 pkgname=mpd-git
-pkgver=0.24.12.r315.g1f7ffe1f7
+pkgver=0.25.1.r41.g2e5bbaee0
 pkgrel=1
 pkgdesc="Flexible, powerful, server-side application for playing music"
-url="https://www.musicpd.org/"
-license=(BSD-2-Clause GPL-2.0-or-later)
+url="https://github.com/MusicPlayerDaemon/MPD"
+license=(
+  BSD-2-Clause
+  GPL-2.0-or-later
+  ISC
+  LGPL-2.1-only
+  )
 arch=(x86_64)
-depends=(bzip2 chromaprint expat fmt gcc-libs glibc
-         hicolor-icon-theme lame libcdio libcdio-paranoia libgme
-         libmad libmms libmodplug libmpcdec libnfs libpipewire
-         libshout libsidplayfp libsoxr liburing openal opus pcre2
-         sqlite wavpack wildmidi zlib zziplib
-
-         libFLAC.so libao.so libasound.so libaudiofile.so
-         libavahi-client.so libavahi-common.so libavcodec.so libavformat.so
-         libavutil.so libcurl.so libdbus-1.so libfaad.so libfluidsynth.so
-         libicui18n.so libicuuc.so libid3tag.so libjack.so libmikmod.so
-         libmpdclient.so libmpg123.so libogg.so libpulse.so libsamplerate.so
-         libsndfile.so libsystemd.so libtwolame.so libvorbis.so
-         libvorbisenc.so libupnp.so)
-makedepends=(alsa-lib audiofile avahi boost curl dbus faad2
-             ffmpeg flac fluidsynth git icu jack libao libid3tag libmikmod
-             libmpdclient libogg libpulse libsamplerate libsndfile libupnp
-             libvorbis meson mpg123 python-sphinx python-sphinx_rtd_theme
-             systemd-libs twolame nlohmann-json)
+depends=(
+  glibc
+  hicolor-icon-theme
+  libcdio
+  libcdio-paranoia
+  libgcc
+  libgme
+  libmad
+  libmodplug
+  libmpcdec
+  libnfs
+  libshout
+  libsidplayfp
+  libsodium
+  libsoxr
+  libstdc++
+  # smbclient  # disabled because of https://bugzilla.samba.org/show_bug.cgi?id=11413
+  pcre2
+  wavpack
+  wildmidi
+  zlib
+  zziplib
+  )
+makedepends=(
+  alsa-lib
+  avahi
+  bzip2
+  chromaprint
+  curl
+  dbus
+  expat
+  faad2
+  ffmpeg
+  flac
+  fluidsynth
+  fmt
+  git
+  icu
+  jack
+  lame
+  libao
+  libid3tag
+  libmikmod
+  libmpdclient
+  libogg
+  libopenmpt
+  libpulse
+  libsamplerate
+  libsndfile
+  libupnp
+  libvorbis
+  meson
+  mpg123
+  nlohmann-json
+  openal
+  opus
+  libpipewire
+  python-sphinx
+  python-sphinx_rtd_theme
+  sqlite
+  systemd
+  twolame
+  )
+checkdepends=(gtest)
 provides=(mpd)
 conflicts=(mpd)
 backup=("etc/mpd.conf")
-source=("git+https://github.com/MusicPlayerDaemon/MPD.git"
-        "mpd.conf"
-        "mpd.sysusers"
-        "mpd.tmpfiles")
+source=(
+    "git+https://github.com/MusicPlayerDaemon/MPD.git"
+    mpd.conf
+    mpd.sysusers
+    mpd.tmpfiles
+    mpd.service.override
+    )
 sha256sums=('SKIP'
             'f40f68205834ca53cea3372e930bfe6c2f9ecc9df3b1605df2fec63a658b2e03'
             '0b74c6e5db08daab3091dc15a6b0c75210ba2f9e98fa074f6cfd605a461056b6'
-            '2faa85c12449a5b3ca422ff1c1fa06d057c7e262a74bfa6298c914a92d6f2e7a')
+            '2faa85c12449a5b3ca422ff1c1fa06d057c7e262a74bfa6298c914a92d6f2e7a'
+            '311980700d9038dac4d535c21d4e95884ceead9c2d14623d4a9b218f1634a002')
 b2sums=('SKIP'
         '0969a3c477b6a3f34b44e067e515d7f306414dd14e0163584417b9d071e3cc825898219f7ff66ead7905b15429b8411304052d3b2b14a72e560bfabf9bf0adcf'
         '4ab6e415284c77802a39d0913d701fe55e56f3c22b19557661fbef77e456b5e1d151da4202695282b956602e716a7afdb994aa2fc17368b9a0d0d051d47a3afb'
-        'd7b587c25dd5830c27af475a8fdd8102139d7c8fdd6f04fe23b36be030e4411582e289f575c299255ff8183096f7d47247327276f9a24641cbd032d9675b837a')
+        'd7b587c25dd5830c27af475a8fdd8102139d7c8fdd6f04fe23b36be030e4411582e289f575c299255ff8183096f7d47247327276f9a24641cbd032d9675b837a'
+        '753664445d7d5cc0b36f51ac66549beea403b9731cbcb81b0a782974a0a73d90559ba93e6afcaa470b6f2f5a844c09ef695bdf3b1e6dfee97aa080f41b7fe513')
 
 pkgver() {
   cd "MPD"
@@ -62,56 +118,83 @@ pkgver() {
 
 prepare() {
   cd "MPD"
-  sed -e '/\[Service\]/a User=mpd' \
-      -i "systemd/system/mpd.service.in"
+  sed -e '/\[Service\]/a User=mpd' -i "systemd/system/mpd.service.in"
 }
 
 build() {
-  cd "MPD"
-
   # NOTE: sndio conflicts with alsa
   # TODO: package adplug
   # TODO: package shine
-  meson setup --prefix /usr \
-        --libexecdir lib \
-        --sbindir bin \
-        --buildtype plain \
-        --auto-features enabled \
-        --wrap-mode nodownload \
-        -D b_lto=true \
-        -D b_pie=true \
-        -D documentation=enabled \
-        -D adplug=disabled \
-        -D sndio=disabled \
-        -D shine=disabled \
-        -D tremor=disabled \
-        -D openmpt=disabled \
-        -D vgmstream=disabled \
-        -D psgplay=disabled \
-        build
+
+_opts=(
+    -D b_lto=true
+    -D documentation=enabled
+    -D adplug=disabled
+    -D audiofile=disabled
+    -D io_uring=disabled  # liburing support broken: https://github.com/MusicPlayerDaemon/MPD/issues/2241
+    #-D openmpt=disabled
+    -D psgplay=disabled
+    -D shine=disabled
+    -D sndio=disabled
+    -D tinyalsa=disabled
+    -D tremor=disabled
+    -D vgmstream=disabled
+    -D b_ndebug=true
+    -D test=true
+    )
+
+  arch-meson MPD build "${_opts[@]}"
 
   ninja -C build
 }
 
-# There aren't tests
-#check() {
-#  cd "MPD"
-#  ninja -C build test
-#}
+check() {
+  meson test -C build --print-errorlogs
+}
 
 package() {
-  cd "MPD"
+  depends+=(
+    alsa-lib libasound.so
+    avahi libavahi-{client,common}.so
+    bzip2 libbz2.so
+    chromaprint libchromaprint.so
+    curl libcurl.so
+    dbus libdbus-1.so
+    expat libexpat.so
+    faad2 libfaad.so
+    ffmpeg libav{codec,filter,format,util}.so
+    flac libFLAC.so
+    fluidsynth libfluidsynth.so
+    fmt libfmt.so
+    icu libicui18n.so libicuuc.so
+    jack libjack.so
+    lame libmp3lame.so
+    libao libao.so
+    libid3tag libid3tag.so
+    libmikmod libmikmod.so
+    libmpdclient libmpdclient.so
+    libogg libogg.so
+    libopenmpt libopenmpt.so
+    libpipewire libpipewire-0.3.so
+    libpulse libpulse.so
+    libsamplerate libsamplerate.so
+    libsndfile libsndfile.so
+    libupnp libixml.so libupnp.so
+    libvorbis libvorbis{,enc}.so
+    mpg123 libmpg123.so
+    openal libopenal.so
+    opus libopus.so
+    sqlite libsqlite3.so
+    systemd-libs libsystemd.so
+    twolame libtwolame.so
+  )
 
-  DESTDIR="${pkgdir}" ninja -C build install
 
-  install -vDm 644 "doc/mpdconf.example" \
-    -t "${pkgdir}/usr/share/doc/mpd/"
-  install -vDm 644 "doc/mpd.conf.5.rst" -t "${pkgdir}/usr/share/man/man5/"
-  install -vDm 644 "doc/mpd.1.rst" -t "${pkgdir}/usr/share/man/man1/"
-
-  install -vDm 644 "../mpd.conf" -t "${pkgdir}/etc/"
-  install -vDm 644 "../mpd.sysusers" "${pkgdir}/usr/lib/sysusers.d/mpd.conf"
-  install -vDm 644 "../mpd.tmpfiles" "${pkgdir}/usr/lib/tmpfiles.d/mpd.conf"
-
-  install -vDm 644 COPYING "${pkgdir}/usr/share/licenses/${pkgname}/COPYING"
+  meson install -C build --destdir "${pkgdir}"
+  install -vDm 644 MPD/doc/mpdconf.example -t "${pkgdir}/usr/share/doc/mpd/"
+  install -vDm 644 MPD/LICENSES/*.txt -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+  install -vDm 644 mpd.service.override "${pkgdir}/usr/lib/systemd/system/mpd.service.d/00-arch.conf"
+  install -vDm 644 mpd.conf -t "${pkgdir}/etc/"
+  install -vDm 644 mpd.sysusers "${pkgdir}/usr/lib/sysusers.d/mpd.conf"
+  install -vDm 644 mpd.tmpfiles "${pkgdir}/usr/lib/tmpfiles.d/mpd.conf"
 }
