@@ -1,6 +1,6 @@
 pkgbase = guayadeque
 	pkgdesc = Lightweight music player
-	pkgver = 1.1.1
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://codeberg.org/thothix/guayadeque
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = guayadeque
 	optdepends = gst-plugins-bad: additional codecs
 	optdepends = gst-plugins-good: additional codecs
 	optdepends = gst-plugins-ugly: additional codecs
-	source = git+https://codeberg.org/thothix/guayadeque.git#tag=v1.1.1
-	sha256sums = 3074eb463eeb8722a90cf3f94fb6efe9702ce1126883502af53c06b10021ef41
+	source = git+https://codeberg.org/thothix/guayadeque.git#tag=v1.2.0
+	sha256sums = 16b0f9fecce1acda39e597dcbcafc00a49b64cd95e22f84b2a7b1f05c5e24422
 
 pkgname = guayadeque
