@@ -2,7 +2,7 @@
 # Contributor: Sven Fischer <aur.archlinux@linux4tw.de>
 
 pkgname=guayadeque-git
-pkgver=1.1.1.r0.g8f3efeba
+pkgver=1.2.0.r0.g749c578f
 pkgrel=1
 pkgdesc="Lightweight music player"
 arch=(x86_64 i686)
