@@ -251,11 +251,11 @@ VAR2=g
     cp -a {PKGBUILD,.SRCINFO} "$DEST/$VAR2/$VAR"
     echo "    synced $VAR"
 
-  VAR=gnome-online-accounts-git
-  cd "$BASE/$VAR"
-    makepkg --printsrcinfo > .SRCINFO
-    cp -a {PKGBUILD,.SRCINFO} "$DEST/$VAR2/$VAR"
-    echo "    synced $VAR"
+  #VAR=gnome-online-accounts-git
+  #cd "$BASE/$VAR"
+  #  makepkg --printsrcinfo > .SRCINFO
+  #  cp -a {PKGBUILD,.SRCINFO} "$DEST/$VAR2/$VAR"
+  #  echo "    synced $VAR"
 
   VAR=gnome-video-arcade
   cd "$BASE/$VAR"
@@ -410,12 +410,6 @@ VAR2=l
     cp -a {PKGBUILD,.SRCINFO} "$DEST/$VAR2/$VAR"
     echo "    synced $VAR"
 
-  VAR=logitechmediaserver-bin
-  cd "$BASE/$VAR"
-    makepkg --printsrcinfo > .SRCINFO
-    cp -a {PKGBUILD,.SRCINFO,*.service,*.install} "$DEST/$VAR2/$VAR"
-    echo "    synced $VAR"
-
   VAR=lumina-desktop
   cd "$BASE/$VAR"
     makepkg --printsrcinfo > .SRCINFO
@@ -454,7 +448,13 @@ VAR2=m
   VAR=makemkv
   cd "$BASE/$VAR"
     makepkg --printsrcinfo > .SRCINFO
-    cp -a {PKGBUILD,.SRCINFO,*.patch} "$DEST/$VAR2/$VAR"
+    cp -a {PKGBUILD,.SRCINFO,*.install,*.1,*.patch} "$DEST/$VAR2/$VAR"
+    echo "    synced $VAR"
+
+  VAR=makemkv-qt6
+  cd "$BASE/$VAR"
+    makepkg --printsrcinfo > .SRCINFO
+    cp -a {PKGBUILD,.SRCINFO,*.install,*.1,*.patch} "$DEST/$VAR2/$VAR"
     echo "    synced $VAR"
 
   VAR=mirage2iso
@@ -466,7 +466,7 @@ VAR2=m
   VAR=mpd-git
   cd "$BASE/$VAR"
     makepkg --printsrcinfo > .SRCINFO
-    cp -a {PKGBUILD,.SRCINFO,mpd.conf,mpd.sysusers,mpd.tmpfiles} "$DEST/$VAR2/$VAR"
+    cp -a {PKGBUILD,.SRCINFO,mpd.conf,mpd.sysusers,mpd.tmpfiles,mpd.service.override} "$DEST/$VAR2/$VAR"
     echo "    synced $VAR"
 
 echo "Done M"
