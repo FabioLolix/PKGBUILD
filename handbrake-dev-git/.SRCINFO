@@ -1,9 +1,8 @@
 pkgbase = handbrake-dev-git
 	pkgdesc = Multithreaded video transcoder. Enabled: x265, nvenc, nvdec, qsv, vce, numa, hardened, libdovi. Master branch
-	pkgver = 1.11.0.r389.g7788876fd
+	pkgver = 1.12.0.r0.gd565485a6
 	pkgrel = 1
 	url = https://github.com/HandBrake/HandBrake
-	arch = i686
 	arch = x86_64
 	license = GPL-2.0-only
 	makedepends = cargo-c
